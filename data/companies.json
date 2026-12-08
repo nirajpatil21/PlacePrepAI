@@ -1,0 +1,72 @@
+[
+  {
+    "name": "TCS",
+    "company_type": "Service",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Operating Systems", "Computer Networks", "Aptitude", "Communication"]
+  },
+  {
+    "name": "Infosys",
+    "company_type": "Service",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Programming Fundamentals", "Aptitude", "Communication"]
+  },
+  {
+    "name": "Wipro",
+    "company_type": "Service",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Aptitude", "Coding Fundamentals", "Communication"]
+  },
+  {
+    "name": "Accenture",
+    "company_type": "Service",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Aptitude", "Cloud Fundamentals", "Communication"]
+  },
+  {
+    "name": "Cognizant",
+    "company_type": "Service",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Python", "Aptitude", "Communication"]
+  },
+  {
+    "name": "Google",
+    "company_type": "Product",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Operating Systems", "Computer Networks", "Behavioral"]
+  },
+  {
+    "name": "Amazon",
+    "company_type": "Product",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Data Modeling", "Leadership Principles"]
+  },
+  {
+    "name": "Microsoft",
+    "company_type": "Product",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Operating Systems", "Behavioral"]
+  },
+  {
+    "name": "Flipkart",
+    "company_type": "Product",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Data Modeling", "Product Thinking"]
+  },
+  {
+    "name": "Zomato",
+    "company_type": "Product",
+    "role_types": ["SDE", "Analyst", "Data Engineer"],
+    "interview_rounds": ["Online Test", "Technical", "HR"],
+    "key_topics": ["DSA", "SQL", "System Design", "DBMS", "OOP", "Data Modeling", "Product Thinking"]
+  }
+]
