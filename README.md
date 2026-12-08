@@ -28,6 +28,16 @@ Open [http://localhost:3000](http://localhost:3000). The database tables and
 indexes are created automatically when the first API request reaches the
 database.
 
+## Run tests
+
+```powershell
+npm test
+npm run test:coverage
+```
+
+The coverage command enforces full coverage for request validation, DSA
+recommendations, flashcards, and mock-interview response parsing.
+
 The top bar identifies local demo mode. Demo roadmaps, practice questions,
 interview feedback, and progress stay in browser storage and are not synced
 between browsers. Demo feedback is heuristic sample content, not an AI

@@ -1,68 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { errorResponse, HttpError, readPreferences, requiredString } from "@/lib/api-utils";
+import { errorResponse, readPreferences, requiredString } from "@/lib/api-utils";
 import { getDatabase, upsertUser } from "@/lib/db";
 import { generateText } from "@/lib/gemini";
+import {
+  asQuestions,
+  parseQuestions,
+  parseScore,
+  readRoundType,
+} from "@/lib/mock-interview";
 
 export const runtime = "nodejs";
-
-type RoundType = "technical" | "hr";
-
-function readRoundType(value: unknown): RoundType {
-  if (value !== "technical" && value !== "hr") {
-    throw new HttpError("Round must be technical or hr.", 400);
-  }
-  return value;
-}
-
-function parseQuestions(response: string): string[] {
-  const cleaned = response
-    .replace(/^\s*```(?:json)?\s*/i, "")
-    .replace(/\s*```\s*$/, "");
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(cleaned);
-  } catch {
-    throw new HttpError("Gemini did not return valid JSON questions. Please try again.", 502);
-  }
-  if (
-    !Array.isArray(parsed) ||
-    parsed.length !== 5 ||
-    parsed.some((question) => typeof question !== "string" || !question.trim())
-  ) {
-    throw new HttpError("Gemini must return exactly five questions. Please try again.", 502);
-  }
-  return parsed.map((question: string) => question.trim());
-}
-
-function parseScore(feedback: string): number {
-  const match = feedback.match(
-    /^\s*(?:[-*]\s*)?(?:\*\*)?Score(?:\*\*)?\s*:\s*(\d+(?:\.\d+)?)/im,
-  );
-  const score = match ? Number(match[1]) : NaN;
-  if (!Number.isFinite(score) || score < 0 || score > 10) {
-    throw new HttpError(
-      "Gemini feedback did not include a valid Score from 0 to 10. Please evaluate again.",
-      502,
-    );
-  }
-  return score;
-}
-
-function asQuestions(value: unknown): string[] {
-  let parsed = value;
-  if (typeof value === "string") {
-    try {
-      parsed = JSON.parse(value) as unknown;
-    } catch {
-      throw new Error("Stored mock interview questions are invalid.");
-    }
-  }
-  if (!Array.isArray(parsed) || parsed.some((question) => typeof question !== "string")) {
-    throw new Error("Stored mock interview questions are invalid.");
-  }
-  return parsed;
-}
 
 export async function GET(request: Request) {
   try {
